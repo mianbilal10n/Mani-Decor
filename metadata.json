@@ -1,0 +1,6 @@
+{
+  "name": "Mani Decor",
+  "description": "Discover Mani Decor for elegant wedding stage decoration, beautiful floral styling and customized event decoration. Contact us on WhatsApp to discuss your celebration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

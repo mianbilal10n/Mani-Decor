@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+
+  --color-warm-ivory: #FAF8F3;
+  --color-soft-beige: #F6F4EF;
+  --color-pure-white: #FFFFFF;
+  --color-rich-black: #0A0A0A;
+  --color-antique-gold: #B8963E;
+  --color-light-gold: #D4B45C;
+  --color-soft-gray: #6B6B6B;
+  --color-hairline: #E5E2DA;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B8963E;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.25;
+}
+
+/* Marquee animation respecting reduced motion */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Outlined editorial serif text for marquee */
+.text-stroke-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px #B8963E;
+}
+
+.text-stroke-dark {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.42);
+}
+
+/* Subtle pulsing ring for floating WhatsApp button */
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-wa-ring {
+  animation: wa-pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wa-ring {
+    animation: none;
+  }
+}
